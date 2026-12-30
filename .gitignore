@@ -9,3 +9,13 @@ tools/qa/running
 __pycache__/
 /tools/lighting/contact
 /tools/lighting/transport
+# Downloaded source archives — re-fetch per docs/ASSET_SOURCES.md, keep out of git (see docs/IMPROVEMENTS.md)
+*.zip
+*.log
+coverage/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+.vercel/
