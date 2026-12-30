@@ -15,7 +15,15 @@ export default defineConfig({
   base: './',
   // Names this build in persistent caches that must not outlive it (render/BakeCache.js, render/ProbeCache.js).
   define: { __BUILD_STAMP__: JSON.stringify(process.env.BUILD_STAMP || String(Date.now())) },
-  server: { port: 5173, hmr: process.env.NO_HMR ? false : true, watch: process.env.NO_HMR ? { ignored: ['**/*'] } : undefined },
+  // Dev/preview only: bind all interfaces and allow proxied preview hostnames
+  // (e.g. *.e2b.app) that Vite otherwise rejects with "Blocked request".
+  // Never expose `npm run dev` on an untrusted network — the dev server can run code.
+  server: {
+    port: 5173, host: '0.0.0.0', allowedHosts: true,
+    hmr: process.env.NO_HMR ? false : true,
+    watch: process.env.NO_HMR ? { ignored: ['**/*'] } : undefined,
+  },
+  preview: { port: 4173, host: '0.0.0.0', allowedHosts: true },
   build: {
     target: 'es2022', chunkSizeWarningLimit: 4000, assetsInlineLimit: 0,
     rollupOptions: {

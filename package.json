@@ -6,19 +6,26 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
-    "test": "node --test --test-concurrency=1 tools/perf/*.test.mjs tools/qa/*.test.mjs tools/qa/*_motion.mjs tools/qa/*_traversal.mjs tools/qa/spawn_*.mjs tools/qa/bot_decisions.mjs tools/qa/depot_bakes.mjs tools/qa/prop_lod.mjs tools/qa/sprint_input.mjs tools/qa/eye_clearance.mjs tools/qa/stance_clearance.mjs tools/qa/jank_contacts.mjs tools/qa/static_batch.mjs && node tools/qa/depot_map.mjs --check"
+    "test": "node --test --test-concurrency=1 tools/perf/*.test.mjs tools/qa/*.test.mjs tools/qa/*_motion.mjs tools/qa/*_traversal.mjs tools/qa/spawn_*.mjs tools/qa/bot_decisions.mjs tools/qa/depot_bakes.mjs tools/qa/prop_lod.mjs tools/qa/sprint_input.mjs tools/qa/eye_clearance.mjs tools/qa/stance_clearance.mjs tools/qa/jank_contacts.mjs tools/qa/static_batch.mjs && node tools/qa/depot_map.mjs --check",
+    "test:perf": "node --test tools/perf/*.test.mjs"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cktang88/3d-fps.git"
+    "url": "git+https://github.com/Ulyanique/3d-fps.git"
   },
-  "keywords": [],
+  "keywords": [
+    "fps",
+    "three.js",
+    "rapier",
+    "webgl2",
+    "game"
+  ],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
-    "url": "https://github.com/cktang88/3d-fps/issues"
+    "url": "https://github.com/Ulyanique/3d-fps/issues"
   },
-  "homepage": "https://github.com/cktang88/3d-fps#readme",
+  "homepage": "https://github.com/Ulyanique/3d-fps#readme",
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",
     "@fontsource/barlow-condensed": "^5.3.0",
@@ -41,5 +48,8 @@
     "postprocessing": {
       "three": "$three"
     }
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }
